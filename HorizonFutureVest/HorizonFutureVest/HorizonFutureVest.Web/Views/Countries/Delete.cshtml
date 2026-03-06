@@ -1,0 +1,17 @@
+﻿@model HorizonFutureVest.Application.DTOs.CountryDto
+
+<h2>Eliminar País</h2>
+<div>
+    <h4>¿Estás seguro que quieres eliminar este país?</h4>
+    <div>
+        <strong>Nombre:</strong> @Model.Name
+    </div>
+    <div>
+        <strong>Código ISO:</strong> @Model.IsoCode
+    </div>
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

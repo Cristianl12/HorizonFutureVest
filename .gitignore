@@ -1,0 +1,13 @@
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.DotSettings
+.vscode/
+*.db
+*.log
+.idea/
+*.userosscache
+*CodeChunks.db*
+*.vsidx

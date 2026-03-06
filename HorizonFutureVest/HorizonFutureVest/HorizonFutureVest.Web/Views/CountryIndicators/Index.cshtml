@@ -1,0 +1,26 @@
+﻿@model IEnumerable<HorizonFutureVest.Application.DTOs.CountryIndicatorDto>
+
+<h2>Indicadores por País</h2>
+<a asp-action="Create" class="btn btn-primary">Nuevo</a>
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>País</th>
+            <th>Indicador</th>
+            <th>Año</th>
+            <th>Valor</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.CountryName</td>
+            <td>@item.MacroIndicatorName</td>
+            <td>@item.Year</td>
+            <td>@item.Value</td>
+        </tr>
+    }
+    </tbody>
+</table>
+

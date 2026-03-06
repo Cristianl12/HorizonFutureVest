@@ -1,0 +1,34 @@
+﻿@model HorizonFutureVest.Application.DTOs.SimulationResultDto
+
+<h2>Reporte de Simulación</h2>
+<p><strong>País:</strong> @Model.CountryName</p>
+<p><strong>Año:</strong> @Model.Year</p>
+<p><strong>Tasa de Retorno:</strong> @Model.ReturnRate.ToString("F2")%</p>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Indicador</th>
+            <th>Valor</th>
+            <th>Peso</th>
+            <th>Más alto es mejor</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var d in Model.Details)
+        {
+            <tr>
+                <td>@d.Indicator</td>
+                <td>@d.Value</td>
+                <td>@d.Weight</td>
+                <td>@(d.HigherIsBetter ? "Sí" : "No")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>
+<a asp-action="ExportExcel" asp-route-countryId="@Model.CountryId" asp-route-year="@Model.Year" class="btn btn-success">Exportar a Excel</a>
+<a asp-action="ExportPdf" asp-route-countryId="@Model.CountryId" asp-route-year="@Model.Year" class="btn btn-danger">Exportar a PDF</a>
+
+

@@ -1,0 +1,19 @@
+﻿<h2>Generar Reporte</h2>
+<form asp-action="Index" method="post">
+    <div class="form-group">
+        <label>País</label>
+        <select name="countryId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.Countries, "Id", "Name"))">
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Año</label>
+        <input type="number" name="year" class="form-control" />
+    </div>
+    <button type="submit" class="btn btn-primary">Generar</button>
+</form>
+
+@if (ViewBag.Message != null)
+{
+    <div class="alert alert-warning mt-3">@ViewBag.Message</div>
+}

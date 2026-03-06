@@ -1,0 +1,14 @@
+﻿@model HorizonFutureVest.Application.DTOs.MacroIndicatorDto
+
+<h2>Eliminar Macro Indicador</h2>
+
+<div class="alert alert-danger">
+    ¿Seguro que quieres eliminar el indicador <strong>@Model.Name</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
