@@ -1,4 +1,4 @@
-﻿using HorizonFutureVest.Application.DTOs;
+using HorizonFutureVest.Application.DTOs;
 using HorizonFutureVest.Infrastructure.Services;
 using HorizonFutureVest.Persistence;
 using Microsoft.AspNetCore.Mvc;
@@ -40,7 +40,66 @@ namespace HorizonFutureVest.Web.Controllers
                 return View(dto);
             }
 
-            await _service.AddAsync(dto);
+            try
+            {
+                await _service.AddAsync(dto);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+                ViewBag.Countries = await _context.Countries.ToListAsync();
+                ViewBag.MacroIndicators = await _context.MacroIndicators.ToListAsync();
+                return View(dto);
+            }
+        }
+
+        public async Task<IActionResult> Edit(int id)
+        {
+            var dto = await _service.GetByIdAsync(id);
+            if (dto == null) return NotFound();
+
+            ViewBag.Countries = await _context.Countries.ToListAsync();
+            ViewBag.MacroIndicators = await _context.MacroIndicators.ToListAsync();
+            return View(dto);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Edit(CountryIndicatorDto dto)
+        {
+            if (!ModelState.IsValid)
+            {
+                ViewBag.Countries = await _context.Countries.ToListAsync();
+                ViewBag.MacroIndicators = await _context.MacroIndicators.ToListAsync();
+                return View(dto);
+            }
+
+            try
+            {
+                await _service.UpdateAsync(dto);
+                return RedirectToAction(nameof(Index));
+            }
+            catch (InvalidOperationException ex)
+            {
+                ModelState.AddModelError("", ex.Message);
+                ViewBag.Countries = await _context.Countries.ToListAsync();
+                ViewBag.MacroIndicators = await _context.MacroIndicators.ToListAsync();
+                return View(dto);
+            }
+        }
+
+        public async Task<IActionResult> Delete(int id)
+        {
+            var dto = await _service.GetByIdAsync(id);
+            if (dto == null) return NotFound();
+
+            return View(dto);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            await _service.DeleteAsync(id);
             return RedirectToAction(nameof(Index));
         }
     }

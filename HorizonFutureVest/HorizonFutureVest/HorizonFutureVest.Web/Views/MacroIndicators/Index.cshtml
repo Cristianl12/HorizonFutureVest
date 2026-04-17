@@ -1,4 +1,4 @@
-﻿@model IEnumerable<HorizonFutureVest.Application.DTOs.MacroIndicatorDto>
+@model IEnumerable<HorizonFutureVest.Application.DTOs.MacroIndicatorDto>
 
 <h2>Macro Indicadores</h2>
 <a asp-action="Create" class="btn btn-primary">Nuevo Indicador</a>
@@ -21,7 +21,7 @@
     {
         <tr>
             <td>@item.Name</td>
-            <td>@item.Weight</td>
+            <td>@item.Weight.ToString("N2")</td>
             <td>@(item.HigherIsBetter ? "Sí" : "No")</td>
               
             <td>

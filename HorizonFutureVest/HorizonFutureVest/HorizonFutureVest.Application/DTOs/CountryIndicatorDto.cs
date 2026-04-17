@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -25,8 +25,8 @@ namespace HorizonFutureVest.Application.DTOs
         public decimal Value { get; set; }
 
         // Datos adicionales para mostrar en vistas
-        public string CountryName { get; set; } = "";
-        public string MacroIndicatorName { get; set; } = "";
+        public string? CountryName { get; set; }
+        public string? MacroIndicatorName { get; set; }
     }
 }
 

@@ -1,4 +1,4 @@
-﻿@model HorizonFutureVest.Application.DTOs.SimulationResultDto
+@model HorizonFutureVest.Application.DTOs.SimulationResultDto
 
 <h2>Reporte de Simulación</h2>
 <p><strong>País:</strong> @Model.CountryName</p>
@@ -19,8 +19,8 @@
         {
             <tr>
                 <td>@d.Indicator</td>
-                <td>@d.Value</td>
-                <td>@d.Weight</td>
+                <td>@d.Value.ToString("N2")</td>
+                <td>@d.Weight.ToString("N2")</td>
                 <td>@(d.HigherIsBetter ? "Sí" : "No")</td>
             </tr>
         }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -46,16 +46,14 @@ namespace HorizonFutureVest.Infrastructure.Services
             });
         }
 
-        /*
-   public async Task AddAsync(CountryIndicatorDto dto)
-   {
-       var entity = _mapper.Map<CountryIndicator>(dto);
-       await _repo.AddAsync(entity);
-       await _repo.SaveChangesAsync();
-   }
-       */
         public async Task AddAsync(CountryIndicatorDto dto)
         {
+            bool exists = await _context.CountryIndicators.AnyAsync(ci => ci.CountryId == dto.CountryId && ci.MacroIndicatorId == dto.MacroIndicatorId && ci.Year == dto.Year);
+            if (exists)
+            {
+                throw new InvalidOperationException("Ya existe un registro para este indicador, país y año.");
+            }
+
             var entity = new CountryIndicator
             {
                 CountryId = dto.CountryId,
@@ -66,7 +64,58 @@ namespace HorizonFutureVest.Infrastructure.Services
 
             await _repo.AddAsync(entity);
             await _repo.SaveChangesAsync();
+        }
 
+        public async Task<CountryIndicatorDto?> GetByIdAsync(int id)
+        {
+            var entity = await _context.CountryIndicators
+                .Include(ci => ci.Country)
+                .Include(ci => ci.MacroIndicator)
+                .FirstOrDefaultAsync(ci => ci.Id == id);
+            
+            if (entity == null) return null;
+
+            return new CountryIndicatorDto
+            {
+                Id = entity.Id,
+                CountryId = entity.CountryId,
+                MacroIndicatorId = entity.MacroIndicatorId,
+                Year = entity.Year,
+                Value = entity.Value,
+                CountryName = entity.Country.Name,
+                MacroIndicatorName = entity.MacroIndicator.Name
+            };
+        }
+
+        public async Task UpdateAsync(CountryIndicatorDto dto)
+        {
+            var entity = await _context.CountryIndicators.FindAsync(dto.Id);
+            if (entity == null) throw new KeyNotFoundException("Indicador no encontrado.");
+            
+            // Revisa si existe duplicado que no sea el registro actual
+            bool exists = await _context.CountryIndicators.AnyAsync(ci => ci.CountryId == dto.CountryId && ci.MacroIndicatorId == dto.MacroIndicatorId && ci.Year == dto.Year && ci.Id != dto.Id);
+            if (exists)
+            {
+                throw new InvalidOperationException("Ya existe un registro para este indicador, país y año.");
+            }
+
+            entity.CountryId = dto.CountryId;
+            entity.MacroIndicatorId = dto.MacroIndicatorId;
+            entity.Year = dto.Year;
+            entity.Value = dto.Value;
+
+            _repo.Update(entity);
+            await _repo.SaveChangesAsync();
+        }
+
+        public async Task DeleteAsync(int id)
+        {
+            var entity = await _context.CountryIndicators.FindAsync(id);
+            if (entity != null)
+            {
+                _repo.Remove(entity);
+                await _repo.SaveChangesAsync();
+            }
         }
     }
 }

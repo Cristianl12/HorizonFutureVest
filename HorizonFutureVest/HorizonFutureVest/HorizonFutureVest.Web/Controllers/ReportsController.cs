@@ -1,4 +1,4 @@
-﻿//using HorizonFutureVest.Application.Services;
+//using HorizonFutureVest.Application.Services;
 using HorizonFutureVest.Infrastructure.Services;
 using HorizonFutureVest.Persistence;
 using Microsoft.AspNetCore.Mvc;
@@ -50,6 +50,7 @@ namespace HorizonFutureVest.Web.Controllers
         var result = await _simulationService.GetDetailedSimulationAsync(countryId, year);
         if (result == null) return NotFound();
 
+        ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
         using var package = new ExcelPackage();
         var ws = package.Workbook.Worksheets.Add("Reporte");
 

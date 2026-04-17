@@ -1,0 +1,30 @@
+@model HorizonFutureVest.Application.DTOs.CountryIndicatorDto
+
+<h2>Editar Indicador por País</h2>
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input type="hidden" asp-for="Id" />
+    
+    <div class="form-group">
+        <label>País</label>
+        <select asp-for="CountryId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.Countries, "Id", "Name"))">
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Macro Indicador</label>
+        <select asp-for="MacroIndicatorId" class="form-control"
+                asp-items="@(new SelectList(ViewBag.MacroIndicators, "Id", "Name"))">
+        </select>
+    </div>
+    <div class="form-group">
+        <label asp-for="Year">Año</label>
+        <input asp-for="Year" class="form-control"/>
+    </div>
+    <div class="form-group">
+        <label asp-for="Value">Valor</label>
+        <input asp-for="Value" class="form-control" type="number" step="any"/>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">Guardar Cambios</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Volver</a>
+</form>
